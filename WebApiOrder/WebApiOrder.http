@@ -1,0 +1,46 @@
+@WebApiOrder_HostAddress = http://localhost:5169
+
+GET {{WebApiOrder_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+POST {{WebApiOrder_HostAddress}}/api/order/Create
+Content-Type: application/json
+
+{
+  "customerName":"Jhon Lennon",
+  "orderDate":"2026-02-10",
+  "OrderDetail":[
+    {
+      "productName":"Keyboard Gamer2",
+      "quantity":1
+    },
+    {
+      "productName":"Mouse Pad Gamer2",
+      "quantity":2
+    }
+  ]
+}
+
+###
+
+###
+
+PUT {{WebApiOrder_HostAddress}}/api/order/Edit
+Content-Type: application/json
+
+{
+ 
+  "orderId":"1",
+  "Status":"Aproved",
+  "OrderDetails":[
+    {
+      "OrderDetailId":"2",
+      "quantity":7
+    }
+  ]
+
+}
+
+###
