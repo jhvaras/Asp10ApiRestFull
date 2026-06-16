@@ -55,11 +55,6 @@ begin
 end
 
 
-/*
-select * from [Order]
-select * from OrderDetails
-*/
-
 create type EditOrderDetailType as table
 ( 
 OrderDetailId int,
@@ -94,3 +89,37 @@ begin
 		set @HasError = 1
 	end catch
 end
+
+--select *  from [Order] for xml path('order'),root ('orders'), type 
+
+create proc sp_getOrders
+as 
+begin
+	select o.OrderId, o.CustomerName , o.OrderDate , o.Status ,
+	(
+	select od.OrderDetailId,od.ProductName, od.Quantity 
+	from  OrderDetails od where o.OrderId = od.OrderId
+	for xml path('Detail'), type
+	) as Details
+	from [Order] o 
+	for xml path('Order'),root ('Orders'), type 
+end
+
+-- exec sp_getOrders
+
+create proc sp_deleteOrder
+(
+@OrderId int,
+@Deleted int output
+)
+as 
+begin
+ DELETE from OrderDetails where OrderId = @OrderId
+ delete from [Order] where OrderId = @OrderId
+ set @Deleted = iif(@@ROWCOUNT > 0,1,0)
+end
+
+/*
+select * from [Order]
+select * from OrderDetails
+*/

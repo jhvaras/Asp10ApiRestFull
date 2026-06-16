@@ -44,3 +44,14 @@ Content-Type: application/json
 }
 
 ###
+
+
+
+GET {{WebApiOrder_HostAddress}}/api/order/GetAll
+
+###
+
+@id=2
+DELETE {{WebApiOrder_HostAddress}}/api/order/Delete/{{id}}
+
+###

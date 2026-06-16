@@ -61,5 +61,23 @@ namespace WebApiOrder.Controllers
 
         }
 
+        [HttpGet]
+        [Route("GetAll")]
+        public List<Order> Get( )
+        {
+            return _orderManager.GetAll();
+        }
+
+
+        [HttpDelete]
+        [Route("Delete/{id}")]
+        public IActionResult Delete(int id)
+        {
+            var deleted = _orderManager.Delete(id);
+            return deleted == 1
+                ? Ok("Success")
+                : BadRequest("error");
+        }
+
     }
 }

@@ -64,3 +64,4 @@ D:\.net\Asp10ApiRestFull\WebApiOrder\bin\Debug\net10.0\runtimes\win\lib\net9.0\M
 D:\.net\Asp10ApiRestFull\WebApiOrder\bin\Debug\net10.0\runtimes\win-arm64\native\Microsoft.Data.SqlClient.SNI.dll
 D:\.net\Asp10ApiRestFull\WebApiOrder\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 D:\.net\Asp10ApiRestFull\WebApiOrder\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
+D:\.net\Asp10ApiRestFull\WebApiOrder\obj\Debug\net10.0\WebApiOrder.sourcelink.json

@@ -1,21 +1,24 @@
 ﻿using System.Data;
+using System.Xml.Linq;
 using WebApiOrder.ContextDB;
 using WebApiOrder.Entities;
 
 namespace WebApiOrder.Managers
 {
-    
+
     public class OrderManager
     {
         private ConnectionDB _connection;
-        
-        public OrderManager (ConnectionDB connectionDB){
+
+        public OrderManager(ConnectionDB connectionDB)
+        {
             _connection = connectionDB;
         }
 
 
         //create 
-        private DataTable CreateDataTableDetail(List<OrderDetail>detail) {
+        private DataTable CreateDataTableDetail(List<OrderDetail> detail)
+        {
             DataTable table = new DataTable();
             table.Columns.Add("ProductName", typeof(string));
             table.Columns.Add("Quantity", typeof(int));
@@ -33,12 +36,12 @@ namespace WebApiOrder.Managers
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add("@CustomerName", SqlDbType.VarChar).Value = order.CustomerName;
             cmd.Parameters.Add("@OrderDate", SqlDbType.Date).Value = order.OrderDate.ToDateTime(TimeOnly.MinValue);
-            cmd.Parameters.Add("@Details", SqlDbType.Structured,100).Value = detailsTable;
-            cmd.Parameters.Add("@OrderId", SqlDbType.Int).Direction = ParameterDirection.Output ;
+            cmd.Parameters.Add("@Details", SqlDbType.Structured, 100).Value = detailsTable;
+            cmd.Parameters.Add("@OrderId", SqlDbType.Int).Direction = ParameterDirection.Output;
             conn.Open();
             cmd.ExecuteNonQuery();
 
-            
+
             return Convert.ToInt32(cmd.Parameters["@OrderId"].Value);
         }
 
@@ -71,5 +74,61 @@ namespace WebApiOrder.Managers
 
             return Convert.ToInt32(cmd.Parameters["@HasError"].Value);
         }
+
+
+        // Listar ordenes
+        public List<Order> GetAll()
+        {
+            var orders = new List<Order>();
+
+            using var conn = _connection.CreateConnection();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "sp_getOrders";
+            cmd.CommandType = CommandType.StoredProcedure;
+            conn.Open();
+
+            var xmlResult = cmd.ExecuteScalar().ToString();
+
+            if (!string.IsNullOrEmpty(xmlResult))
+            {
+                XDocument xmlDoc = XDocument.Parse(xmlResult);
+                orders = (from orderElement in xmlDoc.Root.Elements("Order")
+                          select new Order
+                          {
+                              OrderId = (int)orderElement.Element("OrderId"),
+                              CustomerName = (string)orderElement.Element("CustomerName"),
+                              OrderDate = DateOnly.FromDateTime((DateTime)orderElement.Element("OrderDate")),
+                              Status = (string)orderElement.Element("Status"),
+                              orderDetails = (from detailElement in orderElement.Element("Details").Elements("Detail")
+                                              select new OrderDetail
+                                              {
+                                                  OrderDetailId = (int)detailElement.Element("OrderDetailId"),
+                                                  ProductName = (string)detailElement.Element("ProductName"),
+                                                  Quantity = (int)detailElement.Element("Quantity"),
+                                              }).ToList()
+                          }).ToList();
+            }
+
+            return orders;
+
+
+        }
+
+        //DELETE
+        public int Delete(int OrderId)
+        { 
+            using var conn = _connection.CreateConnection();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "sp_deleteOrder";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add("@OrderId", SqlDbType.Int).Value = OrderId; 
+            cmd.Parameters.Add("@Deleted", SqlDbType.Int).Direction = ParameterDirection.Output;
+            conn.Open();
+            cmd.ExecuteNonQuery();
+
+
+            return Convert.ToInt32(cmd.Parameters["@Deleted"].Value);
+        }
+
     }
 }

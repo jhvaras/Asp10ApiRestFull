@@ -3,16 +3,20 @@
   "WorkspaceRootPath": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\webapiorder.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
-      "RelativeMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|solutionrelative:webapiorder.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+      "AbsoluteMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\webapiorder.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|solutionrelative:webapiorder.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|solutionrelative:controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\managers\\ordermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{9BAAE968-0C9D-48A9-91F1-CB59D98F409D}|WebApiOrder.csproj|solutionrelative:managers\\ordermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\managers\\ordermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|solutionrelative:managers\\ordermanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|d:\\.net\\asp10apirestfull\\webapiorder\\entities\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0F04A96A-F267-0226-6B7E-56EBC862A014}|WebApiOrder.csproj|solutionrelative:entities\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,8 +26,21 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Order.cs",
+              "DocumentMoniker": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\Entities\\Order.cs",
+              "RelativeDocumentMoniker": "Entities\\Order.cs",
+              "ToolTip": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\Entities\\Order.cs",
+              "RelativeToolTip": "Entities\\Order.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAMAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-16T15:56:20.098Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -32,7 +49,7 @@
               "RelativeDocumentMoniker": "WebApiOrder.http",
               "ToolTip": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\WebApiOrder.http",
               "RelativeToolTip": "WebApiOrder.http",
-              "ViewState": "AgIAABcAAAAAAAAAAAAUwCUAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAxwDYAAAAsAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
               "WhenOpened": "2026-06-15T23:40:36.755Z",
               "EditorCaption": ""
@@ -45,7 +62,7 @@
               "RelativeDocumentMoniker": "Controllers\\OrderController.cs",
               "ToolTip": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\Controllers\\OrderController.cs",
               "RelativeToolTip": "Controllers\\OrderController.cs",
-              "ViewState": "AgIAACcAAAAAAAAAAAAowDkAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAADgAAAAAAAAAAAAwwE8AAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-15T23:37:43.933Z",
               "EditorCaption": ""
@@ -58,7 +75,7 @@
               "RelativeDocumentMoniker": "Managers\\OrderManager.cs",
               "ToolTip": "D:\\.net\\Asp10ApiRestFull\\WebApiOrder\\Managers\\OrderManager.cs",
               "RelativeToolTip": "Managers\\OrderManager.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAAwDkAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAADAAAAAAAAAAAAApwIIAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-15T23:33:41.898Z",
               "EditorCaption": ""
